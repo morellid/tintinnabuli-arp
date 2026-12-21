@@ -8,7 +8,7 @@
       "bars": 16, "bpm": 66,
       "arp": {"scale_root": 9, "scale_type": 1, "division": 2, "process": 0, "length": 5, "modes": 4,
               "t_side": 0, "t_position": 0, "m_octave": 1, "t_octave": 0, "breath": 1},
-      "synth": {"hardness": 0.4, "brightness": 0.45, "decay": 6.0, "inharmonic": 0.2, "reverb_mix": 0.3,
+      "synth": {"hardness": 0.4, "brightness": 0.45, "decay": 6.0, "inharmonic": 0.05, "reverb_mix": 0.3,
                 "reverb_decay": 4.0, "sympathetic": 0.4}
     },
     {
@@ -18,7 +18,7 @@
       "bars": 16, "bpm": 60,
       "arp": {"scale_root": 2, "scale_type": 2, "division": 2, "process": 2, "length": 5, "modes": 5,
               "t_side": 2, "t_position": 0, "m_octave": 1, "t_octave": 0, "breath": 2, "pass_through": 1},
-      "synth": {"hardness": 0.25, "brightness": 0.35, "decay": 8.0, "inharmonic": 0.1, "reverb_mix": 0.35,
+      "synth": {"hardness": 0.25, "brightness": 0.35, "decay": 8.0, "inharmonic": 0.03, "reverb_mix": 0.35,
                 "reverb_decay": 5.0, "sympathetic": 0.5}
     },
     {
@@ -28,7 +28,7 @@
       "bars": 16, "bpm": 84,
       "arp": {"scale_root": 0, "scale_type": 0, "division": 2, "process": 1, "length": 4, "modes": 6,
               "t_side": 1, "t_position": 0, "m_octave": 1, "t_octave": 0, "breath": 1},
-      "synth": {"hardness": 0.55, "brightness": 0.6, "decay": 4.0, "inharmonic": 0.35, "reverb_mix": 0.25,
+      "synth": {"hardness": 0.45, "brightness": 0.5, "decay": 4.0, "inharmonic": 0.06, "reverb_mix": 0.25,
                 "reverb_decay": 3.0, "sympathetic": 0.3}
     }
   ]

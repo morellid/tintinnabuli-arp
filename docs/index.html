@@ -1,0 +1,105 @@
+---
+layout: default
+lang: en
+ref: home
+description: Tintinnabuli Arp plays Arvo Pärt's tintinnabuli rule in real time. Hold a chord, pick a scale, and two voices answer. VST3 for macOS, Windows and Linux, free and open source.
+---
+<section class="hero">
+  <figure>
+    <img src="{{ '/assets/img/portrait.jpg' | relative_url }}" srcset="{{ '/assets/img/portrait-600.jpg' | relative_url }} 600w, {{ '/assets/img/portrait.jpg' | relative_url }} 1200w" sizes="(max-width: 860px) 100vw, 46vw" alt="Arvo Pärt's face, almost frontal, drawn by lines of a score: the notes light up only where the face is lit.">
+  </figure>
+  <div class="hero-text">
+    <p class="eyebrow">The rule is Arvo Pärt's</p>
+    <h1>Play Pärt's rule<br>in real time.</h1>
+    <p class="lead">Tintinnabuli is the compositional technique Arvo Pärt created in 1976, first heard in <em>Für Alina</em>. A melodic voice moves stepwise through a scale; a second voice answers every note with a tone of the triad. Tintinnabuli Arp invents nothing: it plays his rule while you hold a chord, so you can compose with it.</p>
+    <div class="actions">
+      <a class="btn primary" href="{{ site.releases }}">Download for macOS, Windows, Linux</a>
+      <a class="btn" href="#listen">Listen to examples</a>
+    </div>
+    <p class="meta">VST3 MIDI arpeggiator · free and open source · plays any instrument</p>
+  </div>
+</section>
+
+<section class="section" id="how">
+  <div class="wrap">
+    <p class="eyebrow">How it plays</p>
+    <h2>Hold a chord. Two voices answer.</h2>
+    <p class="intro">The chord you hold is the triad, the "bells". The scale you choose is the road the melody walks. Every step of the host's grid, the plug-in plays one melody note and its bell.</p>
+    <div class="voices">
+      <div class="voice">
+        {% include diagram.html kind="m" label="Notes rising one step at a time" %}
+        <h3>The M voice walks</h3>
+        <p>The melodic voice moves by step through the scale, up or down from the lowest note you hold, in the four motions Paul Hillier calls modes 1 to 4.</p>
+      </div>
+      <div class="voice">
+        {% include diagram.html kind="t" label="Each melody note paired with a chord tone above it" %}
+        <h3>The T voice rings</h3>
+        <p>Every M note gets a T note: the nearest tone of your chord above it, below it, or alternating, never the same pitch. Change the chord and the bells change at once.</p>
+      </div>
+      <div class="voice">
+        {% include diagram.html kind="phrases" label="Phrases of one, two, three and four notes" %}
+        <h3>Phrases grow and shrink</h3>
+        <p>The melody comes in phrases whose length follows a process: additive (1, 2, 3…), subtractive, an arch, or fixed. A breath of silence can follow each phrase.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap split">
+    <div>
+      <span class="tag">Arvo Pärt's rule</span>
+      <h3>What comes from tintinnabuli</h3>
+      <ul>
+        <li>An M voice moving stepwise in a seven-note scale</li>
+        <li>A T voice made only of the tones of the triad, never doubling the M note</li>
+        <li>The T voice's position: superior, inferior or alternating, 1st or 2nd</li>
+        <li>The four M-voice modes, and phrases built by a process rather than written note by note</li>
+      </ul>
+    </div>
+    <div>
+      <span class="tag">Added by the plug-in</span>
+      <h3>Where it departs from the rule</h3>
+      <ul>
+        <li>Any chord you hold becomes the T voice, and it can change while playing; strict tintinnabuli keeps one triad for a piece</li>
+        <li>The phrase process loops for as long as you hold the chord, with no closing chord</li>
+        <li>The melody's centre is the lowest note you hold, not the tonic of the scale</li>
+        <li>Sync to the host grid, breath steps, latch, octave shifts, separate MIDI channels for M and T</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="listen">
+  <div class="wrap">
+    <p class="eyebrow">Listen</p>
+    <h2>Three examples, with their settings</h2>
+    <p class="intro">The arpeggiator's MIDI, played by <a href="https://morellid.github.io/resonant-synth/">Resonant Synth</a> with no other effects. Under each one: the chord held, the arpeggiator's settings and the sound, so you can recreate it.</p>
+    <div class="sounds">
+      {%- for s in site.data.examples -%}
+      {% include sound.html sound=s %}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <p class="eyebrow">Formats</p>
+    <h2>In your DAW, or from the command line</h2>
+    <div class="formats">
+      <div class="format"><b>VST3</b><span>macOS (Apple Silicon and Intel), Windows, Linux. Outputs MIDI only, to any instrument.</span></div>
+      <div class="format"><b>Ableton Live</b><span>One track for the arpeggiator, one for the instrument, linked with MIDI From. <a href="{{ '/guide.html' | relative_url }}#ableton-live">How</a>.</span></div>
+      <div class="format"><b>CLI</b><span><code>tinti-render</code> writes what the arpeggiator plays into a MIDI file.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="callout">
+      <p><strong>Tintinnabuli Arp is not signed or notarized by Apple, nor signed by Microsoft.</strong> Every package is built by the public CI from the public source code, but the first time your system will block it. One Terminal command on macOS, two clicks on Windows.</p>
+      <a class="btn" href="{{ '/install.html' | relative_url }}">How to install it</a>
+    </div>
+  </div>
+</section>

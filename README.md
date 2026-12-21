@@ -6,6 +6,8 @@ hold a chord and it becomes the **T voice** (the "bells"); pick a scale and the
 note. Every M note gets its T note: the nearest chord tone above or below,
 never the unison.
 
+Website, guide and audio examples: <https://morellid.github.io/tintinnabuli-arp/>
+
 It outputs MIDI only, so it plays any instrument (Resonant Synth, a piano, a
 sampler).
 

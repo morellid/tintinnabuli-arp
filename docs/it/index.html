@@ -1,0 +1,105 @@
+---
+layout: default
+lang: it
+ref: home
+description: Tintinnabuli Arp suona in tempo reale la regola del tintinnabuli di Arvo Pärt. Tieni un accordo, scegli una scala, e due voci rispondono. VST3 per macOS, Windows e Linux, libero e gratuito.
+---
+<section class="hero">
+  <figure>
+    <img src="{{ '/assets/img/portrait.jpg' | relative_url }}" srcset="{{ '/assets/img/portrait-600.jpg' | relative_url }} 600w, {{ '/assets/img/portrait.jpg' | relative_url }} 1200w" sizes="(max-width: 860px) 100vw, 46vw" alt="Il volto di Arvo Pärt, quasi frontale, disegnato da righe di partitura: le note si accendono solo dove il volto è illuminato.">
+  </figure>
+  <div class="hero-text">
+    <p class="eyebrow">La regola è di Arvo Pärt</p>
+    <h1>Suona la regola<br>di Pärt in tempo reale.</h1>
+    <p class="lead">Il tintinnabuli è la tecnica compositiva che Arvo Pärt ha creato nel 1976, ascoltata per la prima volta in <em>Für Alina</em>. Una voce melodica si muove per grado congiunto in una scala; una seconda voce risponde a ogni nota con un suono della triade. Tintinnabuli Arp non inventa niente: suona la sua regola mentre tieni un accordo, così puoi comporre con lei.</p>
+    <div class="actions">
+      <a class="btn primary" href="{{ site.releases }}">Scarica per macOS, Windows, Linux</a>
+      <a class="btn" href="#listen">Ascolta gli esempi</a>
+    </div>
+    <p class="meta">Arpeggiatore MIDI VST3 · libero e gratuito · suona qualsiasi strumento</p>
+  </div>
+</section>
+
+<section class="section" id="how">
+  <div class="wrap">
+    <p class="eyebrow">Come suona</p>
+    <h2>Tieni un accordo. Rispondono due voci.</h2>
+    <p class="intro">L'accordo che tieni è la triade, le "campane". La scala che scegli è la strada su cui cammina la melodia. A ogni passo della griglia del DAW il plugin suona una nota della melodia e la sua campana.</p>
+    <div class="voices">
+      <div class="voice">
+        {% include diagram.html kind="m" label="Note che salgono di un grado alla volta" %}
+        <h3>La voce M cammina</h3>
+        <p>La voce melodica si muove per grado nella scala, in su o in giù a partire dalla nota più bassa che tieni, nei quattro movimenti che Paul Hillier chiama modi da 1 a 4.</p>
+      </div>
+      <div class="voice">
+        {% include diagram.html kind="t" label="Ogni nota della melodia accoppiata a una nota dell'accordo sopra di lei" %}
+        <h3>La voce T risuona</h3>
+        <p>Ogni nota M ha la sua nota T: il suono dell'accordo più vicino sopra, sotto o alternato, mai la stessa altezza. Cambi accordo e le campane cambiano subito.</p>
+      </div>
+      <div class="voice">
+        {% include diagram.html kind="phrases" label="Frasi di una, due, tre e quattro note" %}
+        <h3>Le frasi crescono e calano</h3>
+        <p>La melodia arriva in frasi la cui lunghezza segue un processo: additivo (1, 2, 3…), sottrattivo, ad arco o fisso. Dopo ogni frase può esserci un respiro di silenzio.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap split">
+    <div>
+      <span class="tag">La regola di Arvo Pärt</span>
+      <h3>Cosa viene dal tintinnabuli</h3>
+      <ul>
+        <li>Una voce M che si muove per grado congiunto in una scala di sette note</li>
+        <li>Una voce T fatta solo dei suoni della triade, che non raddoppia mai la nota M</li>
+        <li>La posizione della voce T: superiore, inferiore o alternata, 1ª o 2ª</li>
+        <li>I quattro modi della voce M, e frasi costruite da un processo invece che scritte nota per nota</li>
+      </ul>
+    </div>
+    <div>
+      <span class="tag">Aggiunto dal plugin</span>
+      <h3>Dove si allontana dalla regola</h3>
+      <ul>
+        <li>Qualsiasi accordo tieni diventa la voce T, e può cambiare mentre suoni; il tintinnabuli rigoroso tiene una sola triade per brano</li>
+        <li>Il processo delle frasi si ripete finché tieni l'accordo, senza accordo di chiusura</li>
+        <li>Il centro della melodia è la nota più bassa che tieni, non la tonica della scala</li>
+        <li>Sincronia con la griglia del DAW, passi di respiro, latch, spostamenti d'ottava, canali MIDI separati per M e T</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="listen">
+  <div class="wrap">
+    <p class="eyebrow">Ascolta</p>
+    <h2>Tre esempi, con le impostazioni</h2>
+    <p class="intro">Il MIDI dell'arpeggiatore, suonato da <a href="https://morellid.github.io/resonant-synth/it/">Resonant Synth</a> senza altri effetti. Sotto ogni esempio: l'accordo tenuto, le impostazioni dell'arpeggiatore e il suono, così puoi rifarlo.</p>
+    <div class="sounds">
+      {%- for s in site.data.examples -%}
+      {% include sound.html sound=s %}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <p class="eyebrow">Formati</p>
+    <h2>Nel tuo DAW, o da riga di comando</h2>
+    <div class="formats">
+      <div class="format"><b>VST3</b><span>macOS (Apple Silicon e Intel), Windows, Linux. Produce solo MIDI, per qualsiasi strumento.</span></div>
+      <div class="format"><b>Ableton Live</b><span>Una traccia per l'arpeggiatore, una per lo strumento, collegate con MIDI From. <a href="{{ '/it/guide.html' | relative_url }}#ableton-live">Come</a>.</span></div>
+      <div class="format"><b>CLI</b><span><code>tinti-render</code> scrive in un file MIDI quello che suona l'arpeggiatore.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="callout">
+      <p><strong>Tintinnabuli Arp non è firmato né notarizzato da Apple, né firmato da Microsoft.</strong> Ogni pacchetto è costruito dalla CI pubblica a partire dal codice pubblico, ma la prima volta il sistema lo bloccherà. Un comando nel Terminale su macOS, due clic su Windows.</p>
+      <a class="btn" href="{{ '/it/install.html' | relative_url }}">Come installarlo</a>
+    </div>
+  </div>
+</section>
