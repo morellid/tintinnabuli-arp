@@ -10,3 +10,6 @@ plug-in.
    xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/"Tintinnabuli Arp.vst3"
 3. Rescan plug-ins in your DAW. In Ableton Live see README: the plug-in goes
    on one MIDI track, the instrument on another with MIDI From set to it.
+
+tinti-render (optional) writes what the arpeggiator plays to a MIDI file.
+If macOS blocks it: xattr -d com.apple.quarantine tinti-render

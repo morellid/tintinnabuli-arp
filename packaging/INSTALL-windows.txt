@@ -1,0 +1,19 @@
+Tintinnabuli Arp for Windows 10 and 11 (64-bit)
+===============================================
+
+These files are NOT signed. Windows may block them: unblock them first.
+
+1. BEFORE extracting: right-click the downloaded zip > Properties >
+   tick "Unblock" > OK, then extract it.
+
+2. Copy "Tintinnabuli Arp.vst3" to C:\Program Files\Common Files\VST3\
+   (it is a FOLDER: copy the whole folder; accept the admin prompt).
+
+3. Restart your DAW and rescan plug-ins. Tintinnabuli Arp is from the maker
+   "Controtempo". It outputs MIDI only: in Ableton Live put it on one MIDI
+   track and set another track's "MIDI From" to it (see the website).
+
+---------------------------------------------------------------------
+Italiano: sblocca lo zip (Proprieta > Annulla blocco) prima di estrarlo,
+copia la cartella Tintinnabuli Arp.vst3 in C:\Program Files\Common Files\VST3\,
+riavvia il DAW e rifai la scansione.

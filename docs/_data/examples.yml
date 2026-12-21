@@ -1,0 +1,36 @@
+# Audio examples: rendered by examples/make_examples.py from examples/examples.json
+# (tinti-render plays the arp, Resonant Synth's resonant-render plays the notes).
+# Keep the settings below in step with examples.json.
+- file: 1-campane-la-minore.mp3
+  chords: "A minor (A3 C4 E4), held · 66 BPM"
+  synth: "Resonant Synth: hardness 0.4, brightness 0.45, decay 6 s, inharmonic 0.05, reverb 0.3 / 4 s, sympathetic 0.4"
+  en:
+    name: Bells in A minor
+    note: Additive phrases over one held chord
+    arp: "Scale A natural minor · Step 1/8 · Additive, length 5 · Modes 1-3 · T superior, 1st · M octave +1 · Breath 1 · Long final on"
+  it:
+    name: Campane in la minore
+    note: Frasi additive su un solo accordo tenuto
+    arp: "Scala la minore naturale · Step 1/8 · Additive, lunghezza 5 · Modi 1-3 · T superiore, 1ª · Ottava M +1 · Respiro 1 · Finale lunga attiva"
+- file: 2-arco-re-dorico.mp3
+  chords: "D minor (D3 F3 A3), held and passed through · 60 BPM"
+  synth: "Resonant Synth: hardness 0.25, brightness 0.35, decay 8 s, inharmonic 0.03, reverb 0.35 / 5 s, sympathetic 0.5"
+  en:
+    name: Arch in D dorian
+    note: The chord sounds under the two voices
+    arp: "Scale D dorian · Step 1/8 · Arch, length 5 · Modes 2-4 · T alternating, 1st · M octave +1 · Breath 2 · Pass chord on"
+  it:
+    name: Arco in re dorico
+    note: L'accordo suona sotto le due voci
+    arp: "Scala re dorico · Step 1/8 · Arco, lunghezza 5 · Modi 2-4 · T alternata, 1ª · Ottava M +1 · Respiro 2 · Passa accordo attivo"
+- file: 3-accordi-che-cambiano.mp3
+  chords: "Am, F, C, G, four bars each · 84 BPM"
+  synth: "Resonant Synth: hardness 0.45, brightness 0.5, decay 4 s, inharmonic 0.06, reverb 0.25 / 3 s, sympathetic 0.3"
+  en:
+    name: A changing chord
+    note: The T voice follows each new chord at once
+    arp: "Scale C major · Step 1/8 · Subtractive, length 4 · Modes 1-2 · T inferior, 1st · M octave +1 · Breath 1"
+  it:
+    name: Un accordo che cambia
+    note: La voce T segue subito ogni nuovo accordo
+    arp: "Scala do maggiore · Step 1/8 · Sottrattive, lunghezza 4 · Modi 1-2 · T inferiore, 1ª · Ottava M +1 · Respiro 1"

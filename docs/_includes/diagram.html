@@ -1,0 +1,14 @@
+{%- comment -%} Small staff diagrams. include.kind: m, t or phrases {%- endcomment -%}
+<svg viewBox="0 0 300 110" role="img" aria-label="{{ include.label }}" fill="none" stroke="currentColor">
+  <g stroke-width="1" opacity="0.35"><path d="M10 30h280M10 45h280M10 60h280M10 75h280M10 90h280"/></g>
+  {%- if include.kind == "m" %}
+  <g fill="currentColor" stroke="none"><ellipse cx="40" cy="90" rx="7" ry="5"/><ellipse cx="80" cy="82.5" rx="7" ry="5"/><ellipse cx="120" cy="75" rx="7" ry="5"/><ellipse cx="160" cy="67.5" rx="7" ry="5"/><ellipse cx="200" cy="60" rx="7" ry="5"/><ellipse cx="240" cy="52.5" rx="7" ry="5"/></g>
+  <path d="M40 90L240 52.5" stroke-dasharray="3 5" opacity="0.6"/>
+  {%- elsif include.kind == "t" %}
+  <g fill="currentColor" stroke="none"><ellipse cx="40" cy="90" rx="7" ry="5"/><ellipse cx="100" cy="82.5" rx="7" ry="5"/><ellipse cx="160" cy="75" rx="7" ry="5"/><ellipse cx="220" cy="67.5" rx="7" ry="5"/></g>
+  <g stroke-width="2"><ellipse cx="40" cy="75" rx="7" ry="5"/><ellipse cx="100" cy="75" rx="7" ry="5"/><ellipse cx="160" cy="60" rx="7" ry="5"/><ellipse cx="220" cy="60" rx="7" ry="5"/></g>
+  {%- else %}
+  <g fill="currentColor" stroke="none"><ellipse cx="30" cy="60" rx="6" ry="4.5"/><ellipse cx="70" cy="60" rx="6" ry="4.5"/><ellipse cx="90" cy="52.5" rx="6" ry="4.5"/><ellipse cx="130" cy="60" rx="6" ry="4.5"/><ellipse cx="150" cy="52.5" rx="6" ry="4.5"/><ellipse cx="170" cy="45" rx="6" ry="4.5"/><ellipse cx="210" cy="60" rx="6" ry="4.5"/><ellipse cx="230" cy="52.5" rx="6" ry="4.5"/><ellipse cx="250" cy="45" rx="6" ry="4.5"/><ellipse cx="270" cy="37.5" rx="6" ry="4.5"/></g>
+  <g stroke-width="1" opacity="0.6"><path d="M50 20v80M110 20v80M190 20v80"/></g>
+  {%- endif %}
+</svg>
