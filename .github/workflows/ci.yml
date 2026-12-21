@@ -1,6 +1,7 @@
-# Core tests on every push and PR; plugin build + pluginval on Linux and macOS.
-# The repo is private: macOS minutes cost 10x, so macOS runs only on main,
-# tags and by hand.
+# Core tests on every push and PR; plugin build + pluginval on Linux, macOS and
+# Windows; unsigned packages for the three systems; a release on every v* tag.
+# The repo is private: macOS (10x) and Windows (2x) minutes cost more, so they
+# run only on main, tags and by hand.
 name: ci
 
 on:
@@ -43,6 +44,18 @@ jobs:
           unzip -q pluginval.zip
           xvfb-run -a ./pluginval --strictness-level 10 --validate-in-process --output-dir pluginval-log \
             "build/plugin/TintinnabuliArp_artefacts/Release/VST3/Tintinnabuli Arp.vst3"
+      - name: Package
+        run: |
+          mkdir -p package
+          cp -R "build/plugin/TintinnabuliArp_artefacts/Release/VST3/Tintinnabuli Arp.vst3" package/
+          cp packaging/INSTALL-linux.txt package/INSTALL.txt
+          # Zip here: upload-artifact drops Unix permissions
+          (cd package && zip -qry ../tintinnabuli-arp-linux.zip .)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tintinnabuli-arp-linux
+          path: tintinnabuli-arp-linux.zip
+          retention-days: 14
 
   macos:
     if: github.event_name != 'pull_request'
@@ -73,3 +86,66 @@ jobs:
           name: tintinnabuli-arp-macos
           path: tintinnabuli-arp-macos.zip
           retention-days: 14
+
+  windows:
+    if: github.event_name != 'pull_request'
+    runs-on: windows-2022
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure (MSVC, x64)
+        run: cmake -S . -B build -G "Visual Studio 17 2022" -A x64 -DTINTI_PLUGIN=ON
+      - name: Build
+        run: cmake --build build --config Release --parallel
+      - name: Tests
+        run: ctest --test-dir build -C Release --output-on-failure
+      - name: pluginval (VST3, level 10)
+        shell: pwsh
+        run: |
+          Invoke-WebRequest "https://github.com/Tracktion/pluginval/releases/download/$env:PLUGINVAL_VERSION/pluginval_Windows.zip" -OutFile pluginval.zip
+          Expand-Archive pluginval.zip -DestinationPath .
+          # pluginval.exe is a GUI app: PowerShell only waits for it with Start-Process -Wait.
+          $a = @('--strictness-level', '10', '--validate-in-process', '--output-dir', 'pluginval-log',
+                 'build\plugin\TintinnabuliArp_artefacts\Release\VST3\Tintinnabuli Arp.vst3')
+          $p = Start-Process -FilePath (Resolve-Path .\pluginval.exe) -ArgumentList $a -Wait -PassThru -NoNewWindow `
+                 -RedirectStandardOutput pluginval-out.txt -RedirectStandardError pluginval-err.txt
+          Get-Content pluginval-out.txt, pluginval-err.txt
+          if ($null -ne $p.ExitCode -and $p.ExitCode -ne 0) { Write-Error "pluginval exit code $($p.ExitCode)"; exit 1 }
+          if (-not (Select-String -Path pluginval-out.txt -Pattern '^SUCCESS' -Quiet)) { Write-Error 'pluginval did not finish'; exit 1 }
+      - name: Package (unsigned)
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force package | Out-Null
+          Copy-Item -Recurse "build\plugin\TintinnabuliArp_artefacts\Release\VST3\Tintinnabuli Arp.vst3" package\
+          Copy-Item packaging\INSTALL-windows.txt package\INSTALL.txt
+          Compress-Archive -Path package\* -DestinationPath tintinnabuli-arp-windows.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tintinnabuli-arp-windows
+          path: tintinnabuli-arp-windows.zip
+          retention-days: 14
+
+  # On a v* tag (for example v0.1.0): a release with the three packages.
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [linux, macos, windows]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: tintinnabuli-arp-*
+      - name: Versioned file names
+        run: |
+          for d in tintinnabuli-arp-linux tintinnabuli-arp-macos tintinnabuli-arp-windows; do
+            mv "$d/$d.zip" "$d-${GITHUB_REF_NAME}.zip"
+          done
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sed "s/VERSION/${GITHUB_REF_NAME}/g" packaging/release-notes.md > notes.md
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --notes-file notes.md --generate-notes \
+            --title "Tintinnabuli Arp $GITHUB_REF_NAME" tintinnabuli-arp-*-"$GITHUB_REF_NAME".zip

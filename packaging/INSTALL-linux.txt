@@ -1,0 +1,6 @@
+Tintinnabuli Arp for Linux (x86_64)
+===================================
+
+1. Copy the folder "Tintinnabuli Arp.vst3" to ~/.vst3/
+2. Rescan plug-ins in your DAW (Bitwig, Reaper, Ardour...). Route the plug-in's
+   MIDI output to an instrument track.

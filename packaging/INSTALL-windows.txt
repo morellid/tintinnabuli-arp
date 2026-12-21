@@ -1,0 +1,10 @@
+Tintinnabuli Arp for Windows (64-bit)
+=====================================
+
+The plug-in is not code-signed. Windows may show a SmartScreen warning when
+you extract the archive; the DAW loads it normally.
+
+1. Copy the folder "Tintinnabuli Arp.vst3" to C:\Program Files\Common Files\VST3\
+2. Rescan plug-ins in your DAW. In Ableton Live the plug-in goes on one MIDI
+   track and your instrument on another, with MIDI From set to the first track
+   and, in the second menu, to "Tintinnabuli Arp". Set Monitor to In.
