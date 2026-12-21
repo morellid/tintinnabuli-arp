@@ -1,0 +1,12 @@
+Tintinnabuli Arp for macOS (Apple Silicon and Intel, macOS 11 or later)
+=======================================================================
+
+These files are NOT signed or notarized by Apple. macOS blocks them until you
+remove the quarantine flag (step 2); without it your DAW may silently skip the
+plug-in.
+
+1. Copy "Tintinnabuli Arp.vst3" to ~/Library/Audio/Plug-Ins/VST3/
+2. In Terminal:
+   xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/"Tintinnabuli Arp.vst3"
+3. Rescan plug-ins in your DAW. In Ableton Live see README: the plug-in goes
+   on one MIDI track, the instrument on another with MIDI From set to it.
