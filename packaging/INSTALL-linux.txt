@@ -1,0 +1,8 @@
+Tintinnabuli Arp for Linux (x86_64)
+===================================
+
+1. Copy "Tintinnabuli Arp.vst3" to ~/.vst3/
+2. tinti-render (optional) writes what the arpeggiator plays to a MIDI file;
+   it can go anywhere, e.g. ~/.local/bin/
+3. Restart your DAW and rescan plug-ins. Tintinnabuli Arp is from the maker
+   "Controtempo" and outputs MIDI only.
