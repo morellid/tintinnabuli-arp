@@ -1,0 +1,35 @@
+{
+  "about": "Audio examples for the website: each one is rendered by tinti-render (the arpeggiator) and played by Resonant Synth's resonant-render. Chords are MIDI notes; arp settings are parameter ids from core/include/tinti/params.h; synth settings are Resonant Synth parameter ids.",
+  "examples": [
+    {
+      "id": "1-campane-la-minore",
+      "title": "Bells in A minor",
+      "chords": [[57, 60, 64]],
+      "bars": 16, "bpm": 66,
+      "arp": {"scale_root": 9, "scale_type": 1, "division": 2, "process": 0, "length": 5, "modes": 4,
+              "t_side": 0, "t_position": 0, "m_octave": 1, "t_octave": 0, "breath": 1},
+      "synth": {"hardness": 0.4, "brightness": 0.45, "decay": 6.0, "inharmonic": 0.2, "reverb_mix": 0.3,
+                "reverb_decay": 4.0, "sympathetic": 0.4}
+    },
+    {
+      "id": "2-arco-re-dorico",
+      "title": "Arch in D dorian, over a held chord",
+      "chords": [[50, 53, 57]],
+      "bars": 16, "bpm": 60,
+      "arp": {"scale_root": 2, "scale_type": 2, "division": 2, "process": 2, "length": 5, "modes": 5,
+              "t_side": 2, "t_position": 0, "m_octave": 1, "t_octave": 0, "breath": 2, "pass_through": 1},
+      "synth": {"hardness": 0.25, "brightness": 0.35, "decay": 8.0, "inharmonic": 0.1, "reverb_mix": 0.35,
+                "reverb_decay": 5.0, "sympathetic": 0.5}
+    },
+    {
+      "id": "3-accordi-che-cambiano",
+      "title": "A changing chord: Am, F, C, G",
+      "chords": [[57, 60, 64], [53, 57, 60], [55, 60, 64], [55, 59, 62]],
+      "bars": 16, "bpm": 84,
+      "arp": {"scale_root": 0, "scale_type": 0, "division": 2, "process": 1, "length": 4, "modes": 6,
+              "t_side": 1, "t_position": 0, "m_octave": 1, "t_octave": 0, "breath": 1},
+      "synth": {"hardness": 0.55, "brightness": 0.6, "decay": 4.0, "inharmonic": 0.35, "reverb_mix": 0.25,
+                "reverb_decay": 3.0, "sympathetic": 0.3}
+    }
+  ]
+}

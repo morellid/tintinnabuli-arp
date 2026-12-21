@@ -3,7 +3,8 @@
 //
 //   tinti-render --chord 57,60,64 --bars 8 --bpm 72 --set scale_root=9 --set length=5 --out a.mid
 //
-// The chord is held for the whole render; --set takes any parameter id from
+// One --chord is held for the whole render; several --chord options are played
+// in turn, each held for --bars-per-chord bars (default: bars / number of chords). --set takes any parameter id from
 // core/include/tinti/params.h with its value (choice index, integer or float).
 
 #include "tinti/arp.h"
@@ -21,7 +22,8 @@
 namespace {
 
 void usage() {
-    std::cerr << "usage: tinti-render --chord N,N,... --out FILE.mid [--bars N] [--bpm X] [--set id=value]...\n";
+    std::cerr << "usage: tinti-render --chord N,N,... [--chord ...] --out FILE.mid [--bars N] [--bars-per-chord N]\n"
+                 "                    [--bpm X] [--set id=value]...\n";
 }
 
 void put32(std::string& s, std::uint32_t v) { for (int k = 3; k >= 0; --k) s += static_cast<char>((v >> (8 * k)) & 0xFF); }
@@ -36,9 +38,9 @@ void putVar(std::string& s, std::uint32_t v) {
 } // namespace
 
 int main(int argc, char** argv) {
-    std::vector<int> chord;
+    std::vector<std::vector<int>> chords;
     std::string outPath;
-    double bars = 8, bpm = 72;
+    double bars = 8, bpm = 72, barsPerChord = 0;
     tinti::Arp arp;
     for (int a = 1; a < argc; ++a) {
         const std::string k = argv[a];
@@ -47,8 +49,11 @@ int main(int argc, char** argv) {
         ++a;
         if (k == "--chord") {
             std::stringstream ss(v);
-            for (std::string x; std::getline(ss, x, ',');) chord.push_back(std::atoi(x.c_str()));
+            chords.emplace_back();
+            for (std::string x; std::getline(ss, x, ',');) chords.back().push_back(std::atoi(x.c_str()));
+            if (chords.back().empty()) { usage(); return 2; }
         } else if (k == "--out") outPath = v;
+        else if (k == "--bars-per-chord") barsPerChord = std::atof(v);
         else if (k == "--bars") bars = std::atof(v);
         else if (k == "--bpm") bpm = std::atof(v);
         else if (k == "--set") {
@@ -59,7 +64,8 @@ int main(int argc, char** argv) {
             arp.setParam(p, std::strtof(kv.c_str() + eq + 1, nullptr));
         } else { usage(); return 2; }
     }
-    if (chord.empty() || outPath.empty()) { usage(); return 2; }
+    if (chords.empty() || outPath.empty()) { usage(); return 2; }
+    if (barsPerChord <= 0) barsPerChord = bars / static_cast<double>(chords.size());
 
     const double sr = 48000, block = 512, ppqn = 480;
     arp.prepare(sr);
@@ -70,12 +76,27 @@ int main(int argc, char** argv) {
     double lastTick = 0;
     tinti::MidiOut out;
     std::vector<tinti::Midi> in;
-    for (int n : chord) in.push_back({0, 0x90, static_cast<std::uint8_t>(n & 0x7F), 90});
+    std::size_t current = 0;
+    auto press = [&](const std::vector<int>& c, std::uint8_t status, std::uint8_t vel) {
+        for (int n : c) in.push_back({0, status, static_cast<std::uint8_t>(n & 0x7F), vel});
+    };
+    press(chords[0], 0x90, 90);
     for (int b = 0; b <= blocks; ++b) {
         tinti::Transport t{true, b * block * bpm / 60.0 / sr, bpm};
+        // Change chord at the block where its bar starts: new keys first, then the old ones
+        // released, so the arpeggiator never sees an empty chord (which would restart it).
+        const auto due = static_cast<std::size_t>((t.ppq + 1e-9) / (barsPerChord * 4)) % chords.size();
+        if (b < blocks && due != current) {
+            press(chords[due], 0x90, 90);
+            std::vector<int> off;
+            for (int n : chords[current])
+                if (std::find(chords[due].begin(), chords[due].end(), n) == chords[due].end()) off.push_back(n);
+            press(off, 0x80, 0);
+            current = due;
+        }
         if (b == blocks) { // release the chord and flush what is sounding
             in.clear();
-            for (int n : chord) in.push_back({0, 0x80, static_cast<std::uint8_t>(n & 0x7F), 0});
+            press(chords[current], 0x80, 0);
             arp.allNotesOff();
         }
         out.clear();
