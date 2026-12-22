@@ -1,0 +1,52 @@
+# The plug-in window, part by part. x and y place the number on
+# assets/img/window.jpg, in percent. "params" are the names a DAW shows.
+- n: 1
+  x: 3.1
+  y: 11
+  en: { name: The loop, params: "", text: "Everything you will hear before it repeats, on the chord you hold: the melody in black, the bell in bronze. A line follows the note being played." }
+  it: { name: Il loop, params: "", text: "Tutto quello che sentirai prima che si ripeta, sull'accordo che tieni: la melodia in nero, la campana in bronzo. Una linea segue la nota che sta suonando." }
+- n: 2
+  x: 17.8
+  y: 31.2
+  en: { name: Shape of the melody, params: "Process, M modes", text: "How the phrases grow or shrink, and which way each one walks. Ten shapes to start from; All 36 shapes opens every combination of the two." }
+  it: { name: Shape of the melody, params: "Process, M modes", text: "Come crescono o calano le frasi, e in che direzione cammina ciascuna. Dieci forme da cui partire; All 36 shapes apre tutte le combinazioni dei due parametri." }
+- n: 3
+  x: 19.8
+  y: 61.9
+  en: { name: Where the bell answers, params: "T side, T position", text: "The chord tone that answers each melody note: above it, below it, or one and then the other. The “far” cards skip the nearest chord tone and take the next one." }
+  it: { name: Where the bell answers, params: "T side, T position", text: "La nota dell'accordo che risponde a ogni nota della melodia: sopra, sotto, o una volta sopra e una sotto. Le carte «far» saltano la nota dell'accordo più vicina e prendono la successiva." }
+- n: 4
+  x: 60.2
+  y: 61.9
+  en: { name: Voices, params: "M / T voice, velocity, octave, channel", text: "Turn the melody or the bell off to hear the other alone. Set the loudness of each, move it by octaves, and give it its own MIDI channel to play a different instrument." }
+  it: { name: Voices, params: "M / T voice, velocity, octave, channel", text: "Spegni la melodia o la campana per sentire l'altra da sola. Regola il volume di ciascuna, spostala di ottave, e dalle un canale MIDI suo per farle suonare uno strumento diverso." }
+- n: 5
+  x: 7.4
+  y: 80.6
+  en: { name: Scale, params: "Scale root, Scale", text: "The road the melody walks. Click a key for the root, use the arrows for one of nine scales. Black dots are the scale, bronze dots the chord you hold." }
+  it: { name: Scale, params: "Scale root, Scale", text: "La strada su cui cammina la melodia. Clicca un tasto per la tonica, usa le frecce per una delle nove scale. I punti neri sono la scala, quelli in bronzo l'accordo che tieni." }
+- n: 6
+  x: 34
+  y: 80.6
+  en: { name: One step, params: "Step", text: "How long one melody note takes on the host's grid, from 1/2 to 1/32, with triplets." }
+  it: { name: One step, params: "Step", text: "Quanto dura una nota della melodia sulla griglia del DAW, da 1/2 a 1/32, con le terzine." }
+- n: 7
+  x: 35.4
+  y: 91.9
+  en: { name: Note length and Long last note, params: "Gate, Long final", text: "How much of the step each note fills, from a short tap to a full step. Long last note makes each phrase end on a note of two steps." }
+  it: { name: Note length e Long last note, params: "Gate, Long final", text: "Quanta parte del passo riempie ogni nota, da un tocco breve al passo intero. Long last note chiude ogni frase con una nota di due passi." }
+- n: 8
+  x: 69
+  y: 80.6
+  en: { name: Longest phrase, params: "Length", text: "How many notes the longest phrase reaches, from 1 to 12. The shape decides how to get there." }
+  it: { name: Longest phrase, params: "Length", text: "A quante note arriva la frase più lunga, da 1 a 12. La forma decide come arrivarci." }
+- n: 9
+  x: 92.6
+  y: 80.6
+  en: { name: Breath between phrases, params: "Breath", text: "Silence after each phrase, from none to eight steps." }
+  it: { name: Breath between phrases, params: "Breath", text: "Il silenzio dopo ogni frase, da niente a otto passi." }
+- n: 10
+  x: 65.7
+  y: 4.1
+  en: { name: "Chord, Latch and Pass chord", params: "Latch, Pass chord", text: "The chord the plug-in hears. Latch keeps it after you lift your hands; Pass chord also sends it to the instrument, under the two voices." }
+  it: { name: "Chord, Latch e Pass chord", params: "Latch, Pass chord", text: "L'accordo che il plugin sente. Latch lo tiene dopo che hai alzato le mani; Pass chord lo manda anche allo strumento, sotto le due voci." }

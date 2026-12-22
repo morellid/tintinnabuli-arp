@@ -1,0 +1,16 @@
+<div class="window">
+<div class="window-scroll" tabindex="0" role="group" aria-label="{% if page.lang == 'it' %}Finestra del plugin{% else %}Plug-in window{% endif %}">
+<div class="window-shot">
+<img src="{{ '/assets/img/window.jpg' | relative_url }}" width="1367" height="852" loading="lazy" alt="{% if page.lang == 'it' %}La finestra di Tintinnabuli Arp in Ableton Live con l'accordo La Do Mi: il loop disegnato in alto, sotto le carte delle forme, della campana, delle voci e del ritmo.{% else %}The Tintinnabuli Arp window in Ableton Live on an A C E chord: the loop drawn at the top, and below it the cards for shapes, bell, voices and rhythm.{% endif %}">
+{%- for w in site.data.window -%}
+<span class="pin" style="left:{{ w.x }}%;top:{{ w.y }}%" aria-hidden="true">{{ w.n }}</span>
+{%- endfor -%}
+</div>
+</div>
+<ol class="window-parts">
+{%- for w in site.data.window -%}
+{%- assign p = w[page.lang] -%}
+<li><span class="pin" aria-hidden="true">{{ w.n }}</span><div><b>{{ p.name }}</b>{% if p.params != "" %}<code>{{ p.params }}</code>{% endif %}<p>{{ p.text }}</p></div></li>
+{%- endfor -%}
+</ol>
+</div>
