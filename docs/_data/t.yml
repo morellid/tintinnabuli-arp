@@ -1,5 +1,6 @@
 en:
   how: How it plays
+  window: The window
   listen: Listen
   install: Install
   guide: Guide
@@ -22,6 +23,7 @@ en:
   author_music: Music and other software
 it:
   how: Come suona
+  window: La finestra
   listen: Ascolta
   install: Installa
   guide: Guida

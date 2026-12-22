@@ -55,6 +55,18 @@ h3 { font-size: 26px; margin-bottom: 8px; }
 .split li { margin-bottom: 8px; }
 .tag { display: inline-block; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; padding: 2px 8px; border: 1px solid var(--accent); color: var(--accent); margin-bottom: 14px; }
 
+/* The plug-in window: numbered screenshot, then what each part does */
+.window-scroll { overflow-x: auto; }
+.window-shot { position: relative; min-width: 720px; border: 1px solid var(--line); }
+.window-shot img { width: 100%; height: auto; }
+.pin { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: #fff; font: 600 12px/1 var(--sans); }
+.window-shot .pin { width: 20px; height: 20px; font-size: 11px; position: absolute; transform: translate(-50%, -50%); }
+.window-parts { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 24px 48px; }
+.window-parts li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 14px; margin: 0; }
+.window-parts b { display: block; font: 500 22px/1.1 var(--serif); }
+.window-parts code { display: block; margin-top: 4px; font-size: 13px; color: var(--accent); }
+.window-parts p { margin: 6px 0 0; font-size: 15px; color: var(--ink-2); }
+
 .sounds { display: grid; gap: 22px; }
 .sound { margin: 0; background: var(--paper-2); padding: 22px 24px; }
 .sound-row { display: flex; gap: 16px; align-items: center; }
@@ -110,7 +122,7 @@ h3 { font-size: 26px; margin-bottom: 8px; }
   .hero { grid-template-columns: 1fr; }
   .hero figure { height: 62vh; }
   .voices, .split, .formats { grid-template-columns: 1fr; }
-  .doc { grid-template-columns: 1fr; gap: 0; }
+  .doc { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .toc { display: none; }
   .section { padding: 64px 0; }
 }
