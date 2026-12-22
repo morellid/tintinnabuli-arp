@@ -78,6 +78,14 @@ h3 { font-size: 26px; margin-bottom: 8px; }
 .callout { background: var(--paper-2); padding: 28px 32px; display: flex; gap: 24px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
 .callout p { margin: 0; max-width: 760px; }
 
+/* Author */
+.author { padding: 48px 0; border-bottom: 1px solid var(--line); }
+.author-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 32px; }
+.author h2 { margin-bottom: 6px; }
+.author p { margin-top: 0; color: var(--ink-2); }
+.author p:last-child { margin-bottom: 0; }
+.author .eyebrow { color: var(--accent); }
+
 .bottom { padding: 48px 0 64px; font-size: 13px; color: var(--mute); }
 .bottom p { max-width: 820px; margin: 0 0 10px; }
 .bottom .rule-note { color: var(--ink-2); font-size: 14px; }
