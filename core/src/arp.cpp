@@ -29,6 +29,7 @@ void Arp::allNotesOff() { flush_ = true; }
 
 void Arp::resetSequence() {
     phrase_ = note_ = rest_ = hold_ = 0;
+    playedPhrase_ = playedNote_ = -1;
 }
 
 void Arp::updateChord() {
@@ -161,6 +162,8 @@ void Arp::step(int at, double samplesPerBeat, MidiOut& out) {
         }
     }
 
+    playedPhrase_ = phrase_;
+    playedNote_ = note_;
     hold_ = steps - 1;
     if (++note_ >= len) {
         note_ = 0;

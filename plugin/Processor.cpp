@@ -1,5 +1,7 @@
 #include "Processor.h"
 
+#include "Editor.h"
+
 using namespace tinti;
 
 namespace {
@@ -73,6 +75,7 @@ void TintiProcessor::processBlock(juce::AudioBuffer<float>& buffer, juce::MidiBu
     midi.clear();
     out_.clear();
     arp_.process(t, buffer.getNumSamples(), in_.data(), static_cast<int>(in_.size()), out_);
+    live_.store(Live{arp_.chordPcs(), std::max(0, arp_.lowestChordNote()), arp_.playedPhrase(), arp_.playedNote()}.pack(), std::memory_order_relaxed);
     for (int e = 0; e < out_.size; ++e) {
         const auto& m = out_.events[static_cast<std::size_t>(e)];
         midi.addEvent(juce::MidiMessage(m.status, m.data1, m.data2), m.sample); // length from the status byte
@@ -80,8 +83,13 @@ void TintiProcessor::processBlock(juce::AudioBuffer<float>& buffer, juce::MidiBu
 }
 
 juce::AudioProcessorEditor* TintiProcessor::createEditor() {
-    // Generic controls until the behaviour is accepted; a designed UI comes later.
-    return new juce::GenericAudioProcessorEditor(*this);
+    return new TintiEditor(*this);
+}
+
+tinti::ParamValues TintiProcessor::values() const {
+    tinti::ParamValues v{};
+    for (std::size_t i = 0; i < v.size(); ++i) v[i] = raw_[i]->load();
+    return v;
 }
 
 void TintiProcessor::getStateInformation(juce::MemoryBlock& destData) {

@@ -17,6 +17,17 @@ project: Pärt's compositional language with C418's sound (Resonant Synth).
 - Real time: host-synced grid, chord changes heard immediately in T and at the
   next phrase in M.
 
+## Window (v0.2)
+
+Davide (2026-12-22): the options looked like "a 90s web site" form; they should
+be readable at a glance, as pictures of the outcome. He chose cards, with phrase
+lengths and M modes as one choice.
+
+- The loop on top is `loopFor` (core), tested against what `Arp` plays.
+- The ten shapes (`core/include/tinti/shapes.h`) share their names with the
+  Tintinnabuli page of process-music. They were picked from drawings: to be
+  reviewed by ear. All 36 combinations stay reachable, and no parameter changed.
+
 ## Variations from strict tintinnabuli (deliberate)
 
 - The T pitch set is whatever chord is held, not only the tonic triad, and it
@@ -29,8 +40,6 @@ project: Pärt's compositional language with C418's sound (Resonant Synth).
 - Mensuration canon (several M+T pairs at speeds 1:2:4, as in
   process-music): useful, adds voices; later.
 - AU MIDI-effect build for Logic (needs a separate target).
-- A designed UI showing the chord, the scale and the phrase position; the
-  generic JUCE editor is used until the behaviour is accepted.
 - Whether the tintinnabuli theory becomes a shared library with
   process-music or Resonant Synth (only if a second consumer appears).
 

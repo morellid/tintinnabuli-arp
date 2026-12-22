@@ -1,5 +1,6 @@
 add_library(tinti_core STATIC
   src/arp.cpp
+  src/loop.cpp
   src/params.cpp
   src/theory.cpp
 )

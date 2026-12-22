@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.22)
-project(TintinnabuliArp VERSION 0.1.0 LANGUAGES C CXX)
+project(TintinnabuliArp VERSION 0.2.0 LANGUAGES C CXX)
 
 # The core and the render CLI do not depend on JUCE.
 # The plugin is opt-in with TINTI_PLUGIN=ON and downloads JUCE at configure.
