@@ -88,6 +88,17 @@ build/render/tinti-render --chord 57,60,64 --bars 8 --bpm 72 \
   --set scale_root=9 --set scale_type=1 --set t_channel=2 --out a.mid
 ```
 
+### The playable version on the site
+
+`web/` compiles the core to WebAssembly with Emscripten 7.0.5. Pages doesn't
+compile it, so the result is committed in `docs/assets/arp/`:
+
+```sh
+emcmake cmake -S . -B build-web && cmake --build build-web
+node web/test/parity.mjs build-web/web/tinti.wasm build/render/tinti-render
+web/sync-site.sh
+```
+
 ## Licence
 
 MIT, except [plugin/](plugin/), which links JUCE and is AGPLv3. See

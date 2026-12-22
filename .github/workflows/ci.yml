@@ -1,4 +1,4 @@
-# Linux (tests, pluginval, package) on every push and PR. macOS and Windows
+# Linux (tests, pluginval, package) and Web on every push and PR. macOS and Windows
 # cost 10x and 2x the minutes while the repo is private, so they run on main,
 # tags and by hand. A v* tag publishes a release with the three packages.
 name: ci
@@ -19,6 +19,7 @@ permissions:
 
 env:
   PLUGINVAL_VERSION: v1.0.4
+  EMSDK_VERSION: 7.0.5
 
 jobs:
   linux:
@@ -56,6 +57,48 @@ jobs:
         with:
           name: tintinnabuli-arp-linux
           path: tintinnabuli-arp-linux.zip
+          retention-days: 14
+
+  web:
+    # The core compiled to WebAssembly for the site's playable arpeggiator: the
+    # same notes as the native core, and the copy committed in docs/ up to date.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Emscripten
+        run: |
+          git clone --depth 1 https://github.com/emscripten-core/emsdk.git "$RUNNER_TEMP/emsdk"
+          "$RUNNER_TEMP/emsdk/emsdk" install "$EMSDK_VERSION"
+          "$RUNNER_TEMP/emsdk/emsdk" activate "$EMSDK_VERSION"
+      - name: Native render (reference)
+        run: |
+          cmake -S . -B build -DTINTI_TEST=OFF
+          cmake --build build -j4
+      - name: Build the Web target
+        run: |
+          source "$RUNNER_TEMP/emsdk/emsdk_env.sh"
+          emcmake cmake -S . -B build-web
+          cmake --build build-web -j4
+      - name: Same notes as the native core
+        run: node web/test/parity.mjs build-web/web/tinti.wasm build/render/tinti-render
+      - name: The site's copy is up to date
+        run: |
+          web/sync-site.sh build-web/web
+          git diff --exit-code --stat -- docs/assets/arp || {
+            echo "::error::docs/assets/arp is stale: run web/sync-site.sh after building the Web target, and commit"; exit 1; }
+      - name: Build the site as Pages does
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./docs
+          destination: ./_site
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: _site
           retention-days: 14
 
   macos:

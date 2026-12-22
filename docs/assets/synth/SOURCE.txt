@@ -1,0 +1,2 @@
+Resonant Synth, Web build, from https://github.com/morellid/resonant-synth (docs/assets/synth at 8899cf4). MIT, see LICENSE.txt.
+Do not edit here: copy a new build from that repository.

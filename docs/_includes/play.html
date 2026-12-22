@@ -1,0 +1,49 @@
+{%- assign p = site.data.play[page.lang] -%}
+<noscript><p>{{ p.noscript }}</p></noscript>
+<div class="arp" id="arp" hidden data-assets="{{ '/assets/' | relative_url }}" data-play="{{ p.play }}" data-stop="{{ p.stop }}" data-loading="{{ p.loading }}" data-failed="{{ p.failed }}" data-none="{{ p.none }}">
+  <div class="arp-top">
+    <button class="btn primary arp-play" type="button" data-part="play">{{ p.play }}</button>
+    <p class="arp-status" data-part="status" role="status"></p>
+    <label>{{ p.tempo }} <input type="range" data-part="tempo" min="40" max="160" value="66"><output data-part="bpm">66</output></label>
+    <label>{{ p.volume }} <input type="range" data-part="volume" min="0" max="1" step="0.01" value="0.8"></label>
+  </div>
+  <div class="arp-loop" data-part="loop" aria-hidden="true"></div>
+  <div class="arp-chord">
+    <div>
+      <h3>{{ p.chord }}</h3>
+      <div class="arp-chips" data-part="chips" role="group" aria-label="{{ p.chord }}"></div>
+      <p class="arp-hint">{{ p.chord_hint }}</p>
+    </div>
+    <div class="arp-keys" data-part="keys" role="group" aria-label="{{ p.chord }}"></div>
+  </div>
+  <div lang="en">
+    <div class="arp-head"><h3>Shape of the melody</h3><button type="button" class="arp-link" data-part="all"></button></div>
+    <div class="arp-shapes" data-part="shapes" role="group" aria-label="Shape of the melody"></div>
+    <div class="arp-row">
+      <div>
+        <h3>Where the bell answers</h3>
+        <div class="arp-bells" data-part="bells" role="group" aria-label="Where the bell answers"></div>
+      </div>
+      <div>
+        <h3>Voices</h3>
+        <div class="arp-voices" data-part="voices"></div>
+      </div>
+    </div>
+    <div class="arp-foot">
+      <div><h4>Scale</h4><div class="arp-keys arp-root" data-part="root" role="group" aria-label="Scale root"></div><div class="arp-stepper" data-part="scale"></div></div>
+      <div><h4>One step</h4><div class="arp-steps" data-part="steps" role="group" aria-label="One step"></div>
+        <div class="arp-gate"><label>Note length <input type="range" data-part="gate" min="0.05" max="1" step="0.01"></label><button type="button" class="arp-toggle" data-part="long_final">Long last note</button></div></div>
+      <div><h4>Longest phrase</h4><div class="arp-stepper" data-part="length"></div></div>
+      <div><h4>Breath between phrases</h4><div class="arp-stepper" data-part="breath"></div></div>
+    </div>
+  </div>
+  <div class="arp-sound">
+    <h3>{{ p.sound }}</h3>
+    <div class="arp-sounds" data-part="sounds" role="group" aria-label="{{ p.sound }}">
+      {%- for s in site.data.play.sounds %}
+      <button type="button" class="arp-card" data-synth='{{ s.synth | jsonify }}'><span class="pic"></span><span>{{ s[page.lang] }}</span></button>
+      {%- endfor %}
+    </div>
+  </div>
+</div>
+<script type="module" src="{{ '/assets/js/arp-play.js' | relative_url }}"></script>
