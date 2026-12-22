@@ -425,7 +425,7 @@ void TintiEditor::buildFooter() {
     for (int pc = 0; pc < 12; ++pc) if (!isBlack(pc)) key({28 + 35 * white++, 576, 35, 72}, pc);
     white = 0;
     for (int pc = 0; pc < 12; ++pc) { if (isBlack(pc)) key({28 + 35 * white - 11, 576, 22, 43}, pc); else ++white; }
-    const auto arrow = [this](int by) {
+    const auto arrow = [](int by) {
         return [by](juce::Graphics& g, juce::Rectangle<float> a, bool) {
             juce::Path p;
             const float d = by > 0 ? 4.0f : -4.0f;

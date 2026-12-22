@@ -80,10 +80,14 @@ jobs:
         run: |
           mkdir -p package
           cp -R "build/plugin/TintinnabuliArp_artefacts/Release/VST3/Tintinnabuli Arp.vst3" package/
+          # JUCE adds moduleinfo.json after its ad hoc signature, which breaks the seal: sign again
+          codesign --force --sign - "package/Tintinnabuli Arp.vst3"
           cp packaging/INSTALL-macos.txt package/INSTALL.txt
           cp build/render/tinti-render package/
           cp LICENSE package/ && cp plugin/LICENSE package/LICENSE-plugin-AGPLv3.txt
           ditto -c -k --norsrc package tintinnabuli-arp-macos.zip
+          ditto -x -k tintinnabuli-arp-macos.zip unpacked
+          codesign --verify --strict --verbose=2 "unpacked/Tintinnabuli Arp.vst3"
       - uses: actions/upload-artifact@v4
         with:
           name: tintinnabuli-arp-macos
