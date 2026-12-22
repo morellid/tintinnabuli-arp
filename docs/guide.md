@@ -22,7 +22,22 @@ VST3 has no MIDI-effect type, so the arpeggiator loads as an instrument that out
 
 To give M and T different sounds, set *M channel* and *T channel* to different values, then use two instrument tracks that each listen to Track A on one channel. This last setup has not been tried in Live yet.
 
+## The window {#window}
+
+The window draws what each choice does, with the same rules that play it.
+
+- **The loop** at the top is everything you will hear before it repeats: M notes in black, T notes in bronze, on the chord you hold. A line follows the note being played.
+- **Shape of the melody** sets *Process* and *M modes* together: ten shapes to start from, or **All 36 shapes** for every combination.
+- **Where the bell answers** sets *T side* and *T position*: above, below or both, near or far.
+- **Voices** turns each voice on or off and sets its loudness, octave and MIDI channel.
+- **Scale**: click a key for the root, use the arrows for the scale. Black dots are the scale, bronze dots the chord you hold.
+- **One step**, **Note length** (*Gate*), **Long last note** (*Long final*), **Longest phrase** (*Length*) and **Breath** set the rhythm.
+
+Drag the bottom right corner to resize it; the size is saved with your set.
+
 ## Controls {#controls}
+
+These are the parameter names your DAW shows for automation.
 
 | Control | What it does |
 | --- | --- |

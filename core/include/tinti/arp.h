@@ -55,6 +55,9 @@ public:
     // For tests and UI.
     std::uint16_t chordPcs() const { return chordPcs_; }
     int lowestChordNote() const { return lowest_; }
+    // Place in the loop of the last note played; -1 when nothing is running.
+    int playedPhrase() const { return running_ ? playedPhrase_ : -1; }
+    int playedNote() const { return running_ ? playedNote_ : -1; }
 
 private:
     struct Sounding { int offAt; std::uint8_t channel, note; };
@@ -90,6 +93,7 @@ private:
 
     // Sequence
     int phrase_ = 0, note_ = 0, rest_ = 0, hold_ = 0;
+    int playedPhrase_ = -1, playedNote_ = -1;
     int centre_ = 0;               // scale index of the M centre for this phrase
     bool running_ = false;
 

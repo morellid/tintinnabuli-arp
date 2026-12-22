@@ -22,7 +22,22 @@ VST3 non ha un tipo per gli effetti MIDI, quindi l'arpeggiatore si carica come s
 
 Per dare suoni diversi a M e T, metti *M channel* e *T channel* su valori diversi e usa due tracce strumento che ascoltano la Traccia A ciascuna su un canale. Quest'ultima configurazione non è ancora stata provata in Live.
 
+## La finestra {#window}
+
+La finestra disegna quello che ogni scelta produce, con le stesse regole che lo suonano.
+
+- **Il loop** in alto è tutto quello che sentirai prima che si ripeta: le note M in nero, le note T in bronzo, sull'accordo che tieni. Una linea segue la nota che sta suonando.
+- **Shape of the melody** imposta insieme *Process* e *M modes*: dieci forme da cui partire, oppure **All 36 shapes** per tutte le combinazioni.
+- **Where the bell answers** imposta *T side* e *T position*: sopra, sotto o entrambi, vicino o lontano.
+- **Voices** accende e spegne ciascuna voce e ne imposta volume, ottava e canale MIDI.
+- **Scale**: clicca un tasto per la tonica, usa le frecce per la scala. I punti neri sono la scala, quelli in bronzo l'accordo che tieni.
+- **One step**, **Note length** (*Gate*), **Long last note** (*Long final*), **Longest phrase** (*Length*) e **Breath** impostano il ritmo.
+
+Trascina l'angolo in basso a destra per ridimensionarla; la misura si salva con il set.
+
 ## Controlli {#controls}
+
+Questi sono i nomi dei parametri che la DAW mostra per l'automazione.
 
 | Controllo | Cosa fa |
 | --- | --- |

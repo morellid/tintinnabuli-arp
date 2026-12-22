@@ -21,7 +21,7 @@ juce_add_plugin(TintinnabuliArp
   VST3_CATEGORIES Instrument Generator
   COPY_PLUGIN_AFTER_BUILD ${TINTI_COPY_PLUGIN})
 
-target_sources(TintinnabuliArp PRIVATE Processor.cpp)
+target_sources(TintinnabuliArp PRIVATE Processor.cpp Editor.cpp)
 target_compile_definitions(TintinnabuliArp PUBLIC JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0)
 target_link_libraries(TintinnabuliArp
   PRIVATE tinti_core juce::juce_audio_utils juce::juce_audio_processors

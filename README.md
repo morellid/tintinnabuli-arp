@@ -32,6 +32,13 @@ sampler).
   from silence replaces it. Without latch, a chord played from silence starts
   again from the first phrase.
 
+## The window
+
+Every option is drawn as its outcome, by the same rules that play it: the whole
+loop on top, then cards for the shape of the melody (*Process* and *M modes* as
+one choice: ten named shapes, or all 36), where the T voice answers, the two
+voices, the scale on a keyboard, and the rhythm.
+
 ## Parameters
 
 | Parameter | Values |
