@@ -6,6 +6,7 @@ url: https://morellid.github.io
 baseurl: /tintinnabuli-arp
 repo: https://github.com/morellid/tintinnabuli-arp
 releases: https://github.com/morellid/tintinnabuli-arp/releases/latest
+author_url: https://www.davidemorelli.it/
 # Analytics: cookieless PostHog on the EU cloud, same project as davidemorelli.it,
 # Spectrolith and Resonant Synth (filter by domain in Web analytics). Public
 # project key (phc_...); empty = no analytics script.
