@@ -25,9 +25,13 @@ endif()
 
 include(FetchContent)
 add_subdirectory(core)
-add_subdirectory(render)
+if(EMSCRIPTEN)
+  add_subdirectory(web)
+else()
+  add_subdirectory(render)
+endif()
 
-if(TINTI_TEST)
+if(TINTI_TEST AND NOT EMSCRIPTEN)
   enable_testing()
   FetchContent_Declare(doctest
     GIT_REPOSITORY https://github.com/doctest/doctest.git

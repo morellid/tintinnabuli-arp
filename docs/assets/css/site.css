@@ -67,6 +67,68 @@ h3 { font-size: 26px; margin-bottom: 8px; }
 .window-parts code { display: block; margin-top: 4px; font-size: 13px; color: var(--accent); }
 .window-parts p { margin: 6px 0 0; font-size: 15px; color: var(--ink-2); }
 
+/* The playable arpeggiator: the plug-in's window in HTML */
+.arp { border: 1px solid var(--line); padding: 22px 24px 26px; font-size: 15px; }
+.arp h3 { font-size: 22px; margin: 26px 0 10px; }
+.arp h4 { margin: 0 0 8px; font-weight: 400; font-size: 14px; color: var(--mute); }
+.arp button { font: inherit; color: inherit; cursor: pointer; }
+.arp input[type="range"] { accent-color: var(--ink); width: 110px; height: 24px; vertical-align: middle; }
+.arp label { color: var(--mute); font-size: 14px; }
+.arp-top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+.arp-top output { display: inline-block; min-width: 28px; color: var(--ink); }
+.arp .arp-play { min-width: 124px; text-align: center; color: var(--paper); }
+.arp-status { margin: 0; flex: 1 1 160px; }
+.arp-loop { height: 148px; margin-top: 18px; border: solid var(--line); border-width: 1px 0; overflow: hidden; }
+.arp-loop svg { display: block; }
+.arp-chord, .arp-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 40px; align-items: end; }
+.arp-row { align-items: start; }
+.arp-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.arp-chips button { min-width: 48px; min-height: 40px; }
+.arp-hint { margin: 10px 0 0; font-size: 14px; color: var(--mute); }
+.arp-chips button, .arp-toggle, .arp-card { background: none; border: 1px solid var(--line); border-radius: 6px; padding: 7px 12px; }
+.arp-chips button:hover, .arp-card:hover, .arp-toggle:hover { background: #F7F4EE; }
+.arp .arp-chips [aria-pressed="true"], .arp .arp-toggle[aria-pressed="true"], .arp-steps [aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.arp-card { display: grid; gap: 4px; justify-items: center; align-content: space-between; padding: 9px 10px 7px; font-size: 14px; line-height: 1.25; }
+.arp-card[aria-pressed="true"] { background: #FFFDF8; box-shadow: 0 0 0 1px var(--ink); border-color: var(--ink); font-weight: 600; }
+.arp-card .pic { width: 100%; }
+.arp-card svg { display: block; width: 100%; height: auto; }
+.arp-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.arp-link { background: none; border: 0; padding: 6px 0; text-decoration: underline; text-underline-offset: 3px; }
+.arp-shapes { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.arp-shapes.all { grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 6px; }
+.arp-shapes.all .arp-card { padding: 6px 5px; font-size: 12px; }
+.arp-shapes .every, .arp-shapes.all .ten { display: none; }
+.arp-shapes.all .every { display: grid; }
+.arp-bells { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.arp-bells .arp-card { padding: 6px 2px; font-size: 13px; white-space: nowrap; }
+.arp-voices { display: grid; grid-template-columns: 92px minmax(0, 1fr) 150px; gap: 10px 16px; align-items: center; }
+.arp-voices label { display: flex; align-items: center; gap: 8px; }
+.arp-voices input { flex: 1; min-width: 40px; }
+.arp-stepper { display: flex; align-items: center; justify-content: space-between; }
+.arp-stepper button { flex: none; width: 36px; height: 40px; border: 0; background: none; font-size: 22px; line-height: 1; }
+.arp-stepper [aria-disabled="true"] { opacity: .3; cursor: default; }
+.arp-stepper output { flex: 1; text-align: center; }
+.arp-stepper svg { display: block; width: 100%; max-width: 160px; margin: 0 auto; }
+.arp-stepper output span { font-size: 14px; color: var(--mute); }
+.arp-foot { display: grid; grid-template-columns: 5fr 8fr 4fr 4fr; gap: 24px 24px; background: var(--paper-2); margin: 26px -24px 0; padding: 20px 24px; }
+.arp-steps { display: flex; gap: 2px; }
+.arp-steps button { flex: 1 1 0; min-width: 0; padding: 2px 0; border: 0; border-radius: 6px; background: none; }
+.arp-steps svg { display: block; height: 44px; margin: 0 auto; max-width: 100%; }
+.arp .arp-gate input { width: 84px; }
+.arp-gate { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; }
+.arp-keys { position: relative; height: 104px; }
+.arp-root { height: 72px; }
+.arp-keys button { position: absolute; top: 0; height: 100%; padding: 0; border: 1px solid var(--mute); border-radius: 0 0 4px 4px; background: #FFFDF8; }
+.arp-keys .black { z-index: 1; height: 60%; background: #3A3733; }
+.arp-keys [aria-pressed="true"] { background: #E2D5BD; }
+.arp-keys .black[aria-pressed="true"] { background: #8A5A14; }
+.arp-keys i { position: absolute; left: 50%; bottom: 8px; width: 7px; height: 7px; border-radius: 50%; transform: translateX(-50%); }
+.arp-keys [data-dot="scale"] i { background: var(--ink); }
+.arp-keys .black[data-dot="scale"] i { background: #FFFDF8; }
+.arp-keys [data-dot="chord"] i { background: #8A5A14; width: 11px; height: 11px; }
+.arp-keys .black[data-dot="chord"] i { background: #D9A04A; }
+.arp-sounds { display: grid; grid-template-columns: repeat(3, 130px); gap: 8px; }
+
 .sounds { display: grid; gap: 22px; }
 .sound { margin: 0; background: var(--paper-2); padding: 22px 24px; }
 .sound-row { display: flex; gap: 16px; align-items: center; }
@@ -125,4 +187,14 @@ h3 { font-size: 26px; margin-bottom: 8px; }
   .doc { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .toc { display: none; }
   .section { padding: 64px 0; }
+  .arp { margin: 0 -14px; padding: 18px 14px; }
+  .arp-chord, .arp-row, .arp-foot { grid-template-columns: minmax(0, 1fr); }
+  .arp-chord { gap: 16px; }
+  .arp-shapes, .arp-shapes.all { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+  .arp-bells { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); }
+  .arp-voices { grid-template-columns: 92px minmax(0, 1fr); }
+  .arp-voices label { grid-column: 2; }
+  .arp-voices .arp-stepper { grid-column: 2; margin-bottom: 8px; }
+  .arp-foot { margin: 26px -14px 0; padding: 20px 14px; }
+  .arp-sounds { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }

@@ -1,0 +1,31 @@
+# The playable arpeggiator on the home page (assets/js/arp-play.js). The controls
+# it shares with the plug-in keep the plug-in's names, which are in English.
+# "synth" holds Resonant Synth parameters, the same as in examples/examples.json.
+en:
+  play: Play
+  stop: Stop
+  loading: Loading the sound…
+  failed: "This browser could not start it:"
+  chord: Chord
+  chord_hint: "Pick a chord of the scale, or build your own on the keys."
+  none: "No keys held: silence"
+  tempo: Tempo
+  volume: Volume
+  sound: Sound
+  noscript: The playable version needs JavaScript.
+it:
+  play: Suona
+  stop: Ferma
+  loading: Carico il suono…
+  failed: "Questo browser non riesce ad avviarlo:"
+  chord: Accordo
+  chord_hint: "Scegli un accordo della scala, o costruiscine uno sui tasti."
+  none: "Nessun tasto premuto: silenzio"
+  tempo: Tempo
+  volume: Volume
+  sound: Suono
+  noscript: La versione da suonare ha bisogno di JavaScript.
+sounds:
+  - { en: Bells, it: Campane, synth: { hardness: 0.4, brightness: 0.45, decay: 6.0, inharmonic: 0.05, reverb_mix: 0.3, reverb_decay: 4.0, sympathetic: 0.4 } }
+  - { en: Soft, it: Morbido, synth: { hardness: 0.25, brightness: 0.35, decay: 8.0, inharmonic: 0.03, reverb_mix: 0.35, reverb_decay: 5.0, sympathetic: 0.5 } }
+  - { en: Clear, it: Chiaro, synth: { hardness: 0.45, brightness: 0.5, decay: 4.0, inharmonic: 0.06, reverb_mix: 0.25, reverb_decay: 3.0, sympathetic: 0.3 } }

@@ -28,6 +28,20 @@ lengths and M modes as one choice.
   Tintinnabuli page of process-music. They were picked from drawings: to be
   reviewed by ear. All 36 combinations stay reachable, and no parameter changed.
 
+## Playable on the site
+
+Davide (2026-12-22) asked for a JS version on the site's home page, sounding
+through Resonant Synth, so a visitor hears the arpeggiator without installing it.
+
+- The notes, the loop and the cards come from `core/` compiled to WebAssembly
+  (`web/`); JavaScript only draws and schedules. CI compares its notes with
+  `tinti-render`.
+- Resonant Synth is a vendored copy of its Web build (`docs/assets/synth/`),
+  changed only in its own repository.
+- Left out, because they need a DAW: MIDI channels, Latch, Pass chord. Added:
+  chords of the scale, tempo, volume, three sounds.
+- A new parameter or card in the plug-in's window goes here too.
+
 ## Variations from strict tintinnabuli (deliberate)
 
 - The T pitch set is whatever chord is held, not only the tonic triad, and it

@@ -1,6 +1,7 @@
 // Audio examples: one button per sound, one sound at a time.
 (function () {
   var current = null;
+  document.addEventListener("arp:play", function () { if (current) stop(current); });
   function stop(fig) {
     var a = fig.querySelector("audio");
     a.pause();
